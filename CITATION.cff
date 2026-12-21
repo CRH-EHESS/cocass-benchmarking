@@ -9,13 +9,17 @@ authors:
   - family-names: Sutty
     given-names: Charles
     affiliation: "Centre de Recherches Historiques (CRH), EHESS"
-  - family-names: Duménieu
-    given-names: Bertrand
-    orcid: "https://orcid.org/0000-0002-2517-2058"
+  - family-names: Berthier
+    given-names: Charlotte
+    orcid: "https://orcid.org/0009-0004-2219-1474"
     affiliation: "Centre de Recherches Historiques (CRH), EHESS"
   - family-names: Brando
     given-names: Carmen
     orcid: "https://orcid.org/0000-0001-7098-3522"
+    affiliation: "Centre de Recherches Historiques (CRH), EHESS"
+  - family-names: Duménieu
+    given-names: Bertrand
+    orcid: "https://orcid.org/0000-0002-2517-2058"
     affiliation: "Centre de Recherches Historiques (CRH), EHESS"
   - name: "Centre de Recherches Historiques (CRH), EHESS"
 references:
