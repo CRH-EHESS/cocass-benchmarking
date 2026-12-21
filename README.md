@@ -72,9 +72,9 @@ data/
     └── Yolass_aug/        Cocass_aug in YOLO format
 ```
 
-All of them are published with the COCASS datasets on Zenodo (CC BY-NC 4.0, DOI to come). `Cocass_aug` and `Yolass_aug` are also available in the [YOLASS 1.0 repository](https://huggingface.co/crh-ehess/yolass-1.0/tree/main) on Hugging Face. To build new datasets, see the [COCASS pipeline](https://github.com/CRH-EHESS/cocass/tree/main/pipeline).
+All of them are published with the COCASS datasets on Zenodo (CC BY-NC 4.0, [doi:10.5281/zenodo.25494598](https://doi.org/10.5281/zenodo.25494598)). `Cocass_aug` and `Yolass_aug` are also available in the [YOLASS 1.0 repository](https://huggingface.co/crh-ehess/yolass-1.0/tree/main) on Hugging Face. To build new datasets, see the [COCASS pipeline](https://github.com/CRH-EHESS/cocass/tree/main/pipeline).
 
-Weights of the three benchmarked models are published on Zenodo with the datasets; the YOLO model is also on Hugging Face.
+Weights of the DETR and Faster R-CNN models are published on Zenodo ([doi:10.5281/zenodo.25494594](https://doi.org/10.5281/zenodo.25494594)); the YOLO model is [YOLASS 1.0](https://huggingface.co/crh-ehess/yolass-1.0) on Hugging Face. Its predictions on 174 sheets of the map are on Zenodo ([doi:10.5281/zenodo.25494568](https://doi.org/10.5281/zenodo.25494568)).
 
 ## Usage
 
