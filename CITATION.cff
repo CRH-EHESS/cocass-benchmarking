@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "COCASS benchmarking: training and evaluating object detectors (YOLO, DETR, Faster R-CNN) on the Cassini map"
+type: software
+license: MIT
+repository-code: "https://github.com/CRH-EHESS/cocass-benchmarking"
+date-released: "2024-09-11"
+authors:
+  - family-names: Sutty
+    given-names: Charles
+    affiliation: "Centre de Recherches Historiques (CRH), EHESS"
+  - name: "Centre de Recherches Historiques (CRH), EHESS"
+references:
+  - type: software
+    title: "COCASS: COCO datasets from the Cassini map for map-symbol detection"
+    url: "https://github.com/CRH-EHESS/cocass"
+keywords:
+  - historical maps
+  - Cassini map
+  - object detection
+  - YOLO
+  - DETR
+  - Detectron2
+  - benchmark
