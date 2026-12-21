@@ -2,7 +2,6 @@
 This folder contains Jupyter notebooks to train/finetune models for symbol detection on old maps, primarily focusing on Cassini maps. Here, you will find all the processes to prepare and augment your data, as well as train, evaluate, and test your models.
 ## Table of Contents
 - [Notebooks Structure](#notebooks-structure)
-- [Installation](#installation)
 - [Pipeline Overview](#pipeline-overview)
   - [Data Processing](#data-processing)
   - [Training Models](#training-models)
@@ -18,10 +17,10 @@ The folder is organized as follows:
 │   ├── detectron2_inferences_with_fiftyone_and_sahi.ipynb
 │   ├── detr_inferences_with_fiftyone_and_sahi.ipynb
 │   ├── Pipeline.md
-│   ├── tests.ipynb
 │   ├── training_detectron2.ipynb
 │   ├── training_detr.ipynb
 │   ├── training_yolo.ipynb
+│   ├── yolo_evaluating.ipynb
 │   └── yolo_inferences_with_fiftyone_and_sahi.ipynb
 ```
 
@@ -47,5 +46,8 @@ The following pipeline outlines the steps for training and evaluating models for
      - Open and run [`detr_inferences_with_fiftyone_and_sahi.ipynb`](detr_inferences_with_fiftyone_and_sahi.ipynb).
    - **Detectron2:**
      - Open and run [`detectron2_inferences_with_fiftyone_and_sahi.ipynb`](detectron2_inferences_with_fiftyone_and_sahi.ipynb).
-4. **Benchmarking:**
-   - Open and run [`benchmarking.ipynb`](benchmarking.ipynb) in Jupyter Notebook.
+4. **Evaluation and benchmarking:**
+   - Evaluate a YOLO model with [`yolo_evaluating.ipynb`](yolo_evaluating.ipynb).
+   - Compare the three models on the test set with [`benchmarking.ipynb`](benchmarking.ipynb).
+
+Installation and data: see the [README](../README.md) at the root of the repository.

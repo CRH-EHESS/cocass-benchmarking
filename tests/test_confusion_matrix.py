@@ -1,6 +1,6 @@
-"""Tests de build_confusion_matrix sur un cas construit à la main.
+"""Tests of build_confusion_matrix on a hand-made case.
 
-Lancer depuis la racine du dépôt : python -m pytest tests
+Run from the repository root: python -m pytest tests
 """
 import json
 import sys
@@ -12,12 +12,12 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "notebooks"))
 from utils.benchmarking import build_confusion_matrix  # noqa: E402
 
-# Lignes = vérité terrain (hameau, moulin, clocher, fond), colonnes = prédiction.
+# Rows = ground truth (hameau, moulin, clocher, background), columns = prediction.
 EXPECTED = np.array([
-    [1, 0, 0, 0],  # hameau correctement détecté
-    [0, 0, 1, 0],  # moulin prédit comme clocher
-    [0, 0, 0, 2],  # deux clochers manqués (faux négatifs)
-    [0, 1, 0, 0],  # un moulin prédit sans vérité terrain (faux positif)
+    [1, 0, 0, 0],  # hamlet correctly detected
+    [0, 0, 1, 0],  # mill predicted as church
+    [0, 0, 0, 2],  # two churches missed (false negatives)
+    [0, 1, 0, 0],  # a mill predicted without ground truth (false positive)
 ])
 
 
