@@ -17,7 +17,17 @@ def load_coco_json(file_path):
     return data
 
 def iou(box1, box2,sizes=None):
-    """Compute the Intersection over Union (IoU) of two bounding boxes."""
+    """Compute the Intersection over Union (IoU) of two bounding boxes.
+
+    Args:   
+    - box1: A list of four integers [x1, y1, w1, h1]
+    - box2: A list of four integers [x2, y2, w2, h2]
+    - sizes: The sizes of the images [width, height] to normalize the bounding boxes if needed.
+
+    Returns:
+        - iou: The IoU value as a float between 0 and 1 
+    """
+
     x1, y1, w1, h1 = box1
     x2, y2, w2, h2 = box2
 
@@ -139,13 +149,13 @@ def fo_plot_confusion_matrix(results, file_path: str = "results.json",
     """
     Plot the confusion matrix from the JSON file containing 'ytrue' and 'ypred'.
 
-    Parameters:
-    json_path (str): Path to the JSON file containing 'ytrue' and 'ypred'.
-    normalize (bool): If True, normalize the confusion matrix.
-    title (str): Title for the confusion matrix plot.
+    Args:
+        json_path (str): Path to the JSON file containing 'ytrue' and 'ypred'.
+        normalize (bool): If True, normalize the confusion matrix.
+        title (str): Title for the confusion matrix plot.
 
     Returns:
-    None: The function directly plots the confusion matrix.
+        None: The function directly plots the confusion matrix.
     """
     results.write_json(file_path)
 
@@ -186,6 +196,17 @@ def fo_plot_confusion_matrix(results, file_path: str = "results.json",
 import numpy as np
 
 def build_confusion_matrix(gt_json, pred_json, iou_threshold=0.5):
+    """Build a confusion matrix from ground truth and predicted annotations.
+    
+    Args:
+    - gt_json: Path to the ground truth JSON file
+    - pred_json: Path to the predicted JSON file
+    - iou_threshold: IoU threshold for matching annotations
+
+    Returns:
+        - matrix: The confusion matrix as a 2D numpy array
+        - categories: A dictionary mapping category IDs to names
+    """
     gt_data = load_coco_json(gt_json)
     pred_data = load_coco_json(pred_json)
     
@@ -255,7 +276,12 @@ def build_confusion_matrix(gt_json, pred_json, iou_threshold=0.5):
 
 
 def plot_confusion_matrix(matrix, categories, normalize=False):
-    """Plot the confusion matrix with an option to normalize."""
+    """Plot the confusion matrix with an option to normalize.
+    
+    Args:
+        - matrix: The confusion matrix to plot
+        - categories: A dictionary mapping category IDs to names
+    """
     category_names = [categories[i] for i in sorted(categories.keys())]
     
     if normalize:
@@ -277,3 +303,4 @@ def plot_confusion_matrix(matrix, categories, normalize=False):
     plt.ylabel('Ground Truth')
     plt.title('Normalized Confusion Matrix' if normalize else 'Confusion Matrix')
     plt.show()
+    

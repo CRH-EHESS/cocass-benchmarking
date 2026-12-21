@@ -158,6 +158,10 @@ def update_annotations_based_on_first_json(json_file_path1, json_file_path2,inpl
 
 def fiftyone_extraction_remapping(json_file_path1,json_file_path2,inplace=True,
                                   rename=False, name=None):
+    """
+    Extract the annotations from the first JSON file and remap the image IDs in the second JSON file. 
+    Based on the exportation in JSON of fiftyone datasets.
+    """
 
     remap_image_ids(json_file_path1=json_file_path2,
                     json_file_path2=json_file_path1,inplace=inplace)
@@ -206,6 +210,15 @@ def confidence_filtering(data=None,json_file_path = None,
                          save: bool = True,data_garbage=None):
     """
     Filter out annotations with confidence below the threshold.
+
+    Args:
+        data (dict): The COCO dictionary data.
+        json_file_path (str): The path to the COCO JSON file.
+        threshold (float): The confidence threshold.
+        inplace (bool): If True, update the JSON file in place.
+        keep_annotations (bool): If True, keep the filtered annotations in a separate JSON file.
+        save (bool): If True, save the updated JSON file. Else, just returns the updated data and garbage data.
+        data_garbage (dict): The COCO JSON data containing the garbage annotations.
     """
     if data is None:
         if json_file_path is None:
@@ -251,7 +264,22 @@ def aspect_ratio_filtering(data=None,json_file_path = None,
                            save: bool = True,data_garbage=None):
     """
     Filter out annotations based on the aspect ratio of their bounding boxes.
+
+    Args:
+        data (dict): The COCO dictionary data.
+        json_file_path (str): The path to the COCO JSON file.
+        height_width_ratio (float): The height/width ratio threshold.
+        below (bool): If True, filter out annotations with height/width ratio below the threshold.
+        inplace (bool): If True, update the JSON file in place.
+        keep_annotations (bool): If True, keep the filtered annotations in a separate JSON file.
+        save (bool): If True, save the updated JSON file. Else, just returns the updated data and garbage data.
+        data_garbage (dict): The COCO JSON data containing the garbage annotations.
+
+    Returns:    
+        dict: The updated COCO dictionary data.
+        dict: The COCO dictionary data containing the garbage data.
     """
+
     if data is None:
         if json_file_path is None:
             raise ValueError("Either data or json_file_path must be provided.")
@@ -300,6 +328,20 @@ def iou_filtering(data=None,json_file_path = None,
                   class_agnostic: bool = False,data_garbage=None):
     """
     Filter out annotations based on the IoU between their bounding boxes.
+
+    Args:
+        data (dict): The COCO dictionary data.
+        json_file_path (str): The path to the COCO JSON file.
+        iou_threshold (float): The IoU threshold.
+        inplace (bool): If True, update the JSON file in place.
+        keep_annotations (bool): If True, keep the filtered annotations in a separate JSON file.
+        save (bool): If True, save the updated JSON file. Else, just returns the updated data and garbage data.
+        class_agnostic (bool): If True, filter out annotations based on IoU regardless of their class.
+        data_garbage (dict): The COCO JSON data containing the garbage annotations.
+
+    Returns:
+        dict: The updated COCO dictionary data.
+        dict: The COCO dictionary data containing the garbage data.
     """
     if data is None:
         if json_file_path is None:
@@ -364,6 +406,20 @@ def inside_iou_filtering(data=None,json_file_path = None,
                          keep_abbey: bool = False):
     """
     Filter out annotations based on the IoU between their bounding boxes.
+
+    Args:
+        data (dict): The COCO dictionary data.
+        json_file_path (str): The path to the COCO JSON file.
+        iou_threshold (float): The IoU threshold.
+        inplace (bool): If True, update the JSON file in place.
+        keep_annotations (bool): If True, keep the filtered annotations in a separate JSON file.
+        save (bool): If True, save the updated JSON file. Else, just returns the updated data and garbage data.
+        class_agnostic (bool): If True, filter out annotations based on IoU regardless of their class.
+        data_garbage (dict): The COCO JSON data containing the garbage annotations
+
+    Returns:
+        dict: The updated COCO dictionary data.
+        dict: The COCO dictionary data containing the garbage annotations.
     """
     if data is None:
         if json_file_path is None:
@@ -432,7 +488,26 @@ def filter_annotations(data=None,json_file_path = None,
                           class_agnostic: bool = False,
                           keep_abbey: bool = False):
     """
-    Filter out annotations based on confidence, aspect ratio, and IoU.
+    Filter out annotations based on confidence, aspect ratio, and IoU. Takes precedence in the order: confidence, aspect ratio, IoU. 
+    Also filter annotations if they are inside other annotations. Apply 4 different filters.
+
+    Args:
+        data (dict): The COCO dictionary data.
+        json_file_path (str): The path to the COCO JSON file.
+        conf_threshold (float): The confidence threshold.
+        height_width_ratio (float): The height/width ratio threshold.
+        second_height_width_ratio (float): The height/width ratio threshold.
+        iou_threshold (float): The IoU threshold.
+        inside_threshold (float): The IoU threshold for inside annotations.
+        inplace (bool): If True, update the JSON file in place.
+        keep_annotations (bool): If True, keep the filtered annotations in a separate JSON file.
+        save (bool): If True, save the updated JSON file.
+        save_all (bool): If True, save the garbage annotations.
+        class_agnostic (bool): If True, filter out annotations based on IoU regardless of their class.
+
+    Returns:
+        dict: The updated COCO dictionary data.
+        dict: The COCO dictionary data containing the garbage annotations.  
     """
     print("Filtering annotations...")
     if data is None:
