@@ -96,11 +96,6 @@ result.to_coco_annotations()
 
 `cocogeo` from the [`cocass` package](https://github.com/CRH-EHESS/cocass/tree/main/cocass_python) turns such COCO predictions on a georeferenced sheet into a GIS layer.
 
-## Changes since the 2024 internship
-
-- `build_confusion_matrix` (`notebooks/utils/benchmarking.py`) counted false negatives and false positives in the wrong cells; it is fixed and tested (`tests/test_confusion_matrix.py`). The confusion matrices shown in 2024 were produced by Ultralytics and are not affected.
-- Detectron2 configurations and docstrings recovered from the development repository.
-- `requirements.txt` lists direct dependencies only; the frozen 2024 environment moved to `docs/`.
 
 ## Authors
 
