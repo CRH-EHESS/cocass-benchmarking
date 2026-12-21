@@ -213,8 +213,6 @@ def build_confusion_matrix(gt_json, pred_json, iou_threshold=0.5):
     gt_annotations = gt_data['annotations']
     pred_annotations = pred_data['annotations']
 
-    id2id= {cat['id']:id for id,cat in enumerate(gt_data['categories'])}
-
     categories = {cat['id']: cat['name'] for cat in gt_data['categories']}
     num_categories = len(categories)
     
@@ -248,7 +246,8 @@ def build_confusion_matrix(gt_json, pred_json, iou_threshold=0.5):
                     break
         
         if not matched:
-            matrix[id2id[gt_category_id]-1][id2id[background_id]] += 1
+            # Ground truth without any matching prediction: false negative
+            matrix[id2id[gt['category_id']]][id2id[background_id]] += 1
     
     # Second loop: update the matrix based on predictions
     for pred in pred_annotations:
@@ -268,7 +267,8 @@ def build_confusion_matrix(gt_json, pred_json, iou_threshold=0.5):
                     break
         
         if not matched:
-            matrix[id2id[background_id]][id2id[pred_category_id]] += 1
+            # Prediction without any matching ground truth: false positive
+            matrix[id2id[background_id]][id2id[pred['category_id']]] += 1
     
     # No need to reorder the matrix, we simply return it along with the categories as is
     return matrix, categories
