@@ -105,8 +105,8 @@ result.to_coco_annotations()
 ## Authors
 
 - Charles Sutty (CRH, EHESS, 2024 internship): benchmark, training and evaluation code
-- Bertrand Duménieu (CRH, EHESS), ORCID [0000-0002-2517-2058](https://orcid.org/0000-0002-2517-2058): supervision
-- Carmen Brando (CRH, EHESS), ORCID [0000-0001-7098-3522](https://orcid.org/0000-0001-7098-3522): supervision
+- Bertrand Duménieu (CRH, EHESS), ORCID [0000-0002-2517-2058](https://orcid.org/0000-0002-2517-2058)
+- Carmen Brando (CRH, EHESS), ORCID [0000-0001-7098-3522](https://orcid.org/0000-0001-7098-3522)
 
 Training data by Charlotte Berthier (CRH, EHESS), see [COCASS](https://github.com/CRH-EHESS/cocass). Work carried out in 2024 at the Centre de Recherches Historiques (UMR 8558, EHESS / CNRS) and the EHESS geomatics platform.
 
